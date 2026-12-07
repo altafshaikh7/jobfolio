@@ -994,3 +994,648 @@ Do not submit the hiring form.
 
 
 STOP after successful GitHub publishing and verification.
+
+# FINAL END-TO-END AUDIT, REQUIREMENT VERIFICATION, SAFE FIXES AND RELEASE
+
+Act as a senior software engineer, Python expert, React developer, QA engineer, security reviewer, DevOps engineer, and technical hiring evaluator.
+
+We are preparing the final submission of our EventBeep Engineering hiring assignment. Your responsibility is to independently audit the entire project from the original starter repository through the currently deployed production website.
+
+Do not blindly trust previous PASS reports. Inspect the actual files, execute real tests, verify the implementation, and provide evidence.
+
+## 1. Project information
+
+PROJECT NAME: Jobfolio
+
+PROJECT ROOT:
+E:\job-feed-starter\job-feed-starter
+
+OFFICIAL HIRING TASK:
+https://beep-hiring-tasks.vercel.app/engineering/
+
+SELECTED TRACK:
+Frontend
+
+GITHUB REPOSITORY:
+https://github.com/altafshaikh7/jobfolio
+
+LIVE PRODUCTION WEBSITE:
+https://jobfolio-one.vercel.app/
+
+BRANCH:
+main
+
+LAST KNOWN COMMIT:
+8b481d46717fe5c417e78a7e23ed33d72bf3183b
+
+DEADLINE:
+10 December 2026, 11:59 PM IST
+
+ENVIRONMENT:
+- Windows
+- Python 3.14.7
+- Node.js v24.21.0
+- npm 11.19.0
+- Existing Python virtual environment: .venv
+- React + Vite + JavaScript + plain CSS
+
+## 2. Previous reported baseline
+
+- Phase 0: Project setup and baseline testing — PASS.
+- Phase 1: Python bug fixing — PASS.
+- Phase 2: Python-to-frontend data pipeline — PASS.
+- Phase 3: Frontend development — PASS.
+- Phase 4: Local testing and quality audit — PASS.
+- Phase 5: GitHub publishing — PASS.
+- Vercel deployment URL received.
+- 28 Python tests passed.
+- 4 frontend unit tests passed.
+- 325 original job records.
+- 249 distinct source identities.
+- 173 eligible exported records.
+- 12 Git commits.
+- 21 published files.
+- NOTES.md contains 10 lines.
+- npm audit previously reported zero known vulnerabilities.
+
+Treat these as previous observations, not guaranteed current results.
+
+## 3. Official assignment compliance audit
+
+First, read the official hiring task page and the original ISSUE.md.
+
+If the official website cannot be accessed, report the limitation and use the original repository instructions and available hiring email as the fallback source of truth.
+
+Identify every mandatory requirement.
+
+Create a requirement traceability matrix containing:
+
+- Exact requirement.
+- Relevant implementation file or function.
+- Verification method.
+- Actual observed evidence.
+- PASS, FAIL, PARTIAL, or NOT VERIFIED.
+
+Specifically verify:
+
+- All three original failing tests are fixed.
+- Original tests were not edited.
+- Existing public function names and signatures are preserved.
+- The selected Frontend Track is complete.
+- One mobile-first page displays the fresher feed.
+- City filtering is implemented.
+- Search functionality is implemented.
+- The website is publicly deployed.
+- NOTES.md explains what broke, what changed, and anything discarded, within 10 lines.
+- The GitHub repository is public.
+- Actual AI prompts are documented.
+- Submission links are accessible.
+
+Do not incorrectly require the Backend Track. The search API is not mandatory for the selected Frontend Track.
+
+If the original starter ZIP is available locally, compare protected files directly against it. Otherwise, use recorded baseline hashes and clearly disclose the verification limitation.
+
+## 4. Phase 1 — Complete Python correctness audit
+
+Inspect every function in jobfeed/feed.py and the package initialization file.
+
+Verify all three original bug fixes.
+
+BUG 1: CITY NORMALIZATION
+
+- Case-insensitive alias matching.
+- Leading and trailing whitespace handling.
+- Preservation of the original alias mapping.
+- Correct canonical city names.
+- Correct behavior for ordinary non-alias city names.
+
+BUG 2: MINIMUM EXPERIENCE
+
+- "0-2 yrs" returns 0.
+- "1-3 years" returns 1.
+- "0 to 1 year" returns 0.
+- Single-number and plus-sign experience formats work.
+- Fresher and internship formats work.
+- Unknown formats follow the original specification.
+- Fresher eligibility follows the original experience rule.
+
+BUG 3: DUPLICATE REMOVAL
+
+- Case-insensitive company, title, and city comparison.
+- URL tracking parameters do not create duplicate records.
+- Distinct jobs are not incorrectly merged.
+- First-record retention is deterministic.
+- Original source identity rules are preserved.
+- No hardcoded solutions designed only to pass the visible tests.
+
+Inspect the existing processing order and known duplicate limitations.
+
+Do not silently change deduplication, filtering, or city normalization order unless an explicit official requirement proves that the existing behavior is incorrect.
+
+Run the complete Python test suite:
+
+.\.venv\Scripts\python.exe -m pytest -v
+
+Verify all three original tests separately as well.
+
+If any relevant edge case is missing, add focused regression coverage in a separate test file. Never edit the original tests.
+
+Do not claim that unavailable company hidden tests have passed.
+
+## 5. Phase 2 — Data pipeline and dataset audit
+
+Inspect:
+
+- data/jobs.json
+- scripts/export_feed.py
+- frontend/public/jobs.json
+- tests/test_export_feed.py
+
+Verify:
+
+- Original dataset integrity.
+- Actual raw record count.
+- Actual deduplicated source identity count.
+- Actual eligible fresher record count.
+- Exported JSON matches fresher_feed(load()) exactly.
+- Exported order is correct.
+- All required fields are preserved.
+- Every exported record satisfies the fresher eligibility rule.
+- Every retained record comes from the original dataset.
+- No fabricated job records exist.
+- No cleaning logic is unnecessarily duplicated in JavaScript.
+
+Run:
+
+.\.venv\Scripts\python.exe scripts/export_feed.py
+
+Run the exporter twice and compare the generated file hashes.
+
+Previous expected SHA-256:
+7a1f3f5d57974d124869021243889b9c7a2d39beede4400f0c68fde422c05704
+
+Previous observed counts:
+
+- Bengaluru: 24
+- Gurugram: 29
+- Hyderabad: 18
+- Mumbai: 32
+- New Delhi: 29
+- Pune: 26
+- Remote: 15
+- Total: 173
+
+Independently derive the actual counts. Do not hardcode them in production logic.
+
+Investigate and explain any unexpected differences.
+
+Verify missing input, invalid input, deterministic output, and path resolution behavior.
+
+Preserve and honestly document the known source-data limitations:
+
+- Conflicting duplicate records.
+- First-record retention before eligibility filtering.
+- Similar-looking listings after city alias normalization.
+- Eligible records with Senior in their titles.
+
+Do not remove these records merely to make the output look cleaner.
+
+## 6. Phase 3 — Complete frontend source and functionality audit
+
+Inspect every frontend source file, configuration file, package manifest, test file, stylesheet, and entry page.
+
+Verify that the application uses the corrected Python-generated data.
+
+Check all functionality:
+
+- Initial job feed loading.
+- Correct total results count.
+- All job cards rendered in the expected order.
+- Job title.
+- Company name.
+- Company initials.
+- Normalized city.
+- Experience text.
+- Posted date.
+- Dynamically derived city options.
+- All cities option.
+- Every individual city filter.
+- Partial title search.
+- Partial company search.
+- Case-insensitive search.
+- Whitespace trimming.
+- Combined city and search filtering.
+- Dynamic results count.
+- Clear filters.
+- No-results state.
+- Loading state.
+- Error state.
+- Retry functionality.
+
+Test actual filtering results against the exported JSON instead of relying solely on hardcoded expected counts.
+
+Confirm that fictional job records are clearly identified as fictional.
+
+Ensure there are no fake application actions, fabricated job information, misleading statistics, or broken interactive controls.
+
+Do not add unnecessary features.
+
+## 7. Phase 4 — Frontend testing, responsive design and accessibility
+
+Run:
+
+npm ci
+
+npm test
+
+npm run build
+
+Execute these from the frontend directory.
+
+Use the actual production build for browser testing.
+
+Verify responsive behavior at:
+
+- 320px
+- 375px
+- 390px
+- 414px
+- 768px
+- 1024px
+- 1280px
+- 1440px
+- 1920px
+
+Inspect:
+
+- Horizontal overflow.
+- Text clipping.
+- Long job titles and company names.
+- Card alignment.
+- Responsive grid behavior.
+- Search and filter layout.
+- Readability.
+- Header and footer.
+- Spacing and typography.
+- Mobile usability.
+- Touch target sizes.
+- Keyboard navigation.
+- Accessible labels.
+- Visible focus indicators.
+- Color contrast.
+- Loading, empty and error states.
+- Browser console errors.
+- Failed network requests.
+
+Verify that the accessibility fix from Phase 4 is still present.
+
+If browser automation is available, capture actual desktop and mobile screenshots.
+
+Use additional browsers only if already available and practical. Do not spend excessive time installing new testing infrastructure.
+
+Report physical-device, cross-browser, or assistive-technology testing as unverified if it was not performed.
+
+## 8. Performance and dependency audit
+
+Review:
+
+- Production JavaScript and CSS bundle sizes.
+- Unnecessary dependencies.
+- Unnecessary network requests.
+- Rendering performance.
+- Build warnings.
+- Browser console warnings.
+- Broken assets.
+
+Run npm audit and report the actual result.
+
+Do not run npm audit fix --force or introduce risky dependency upgrades.
+
+If Lighthouse or an equivalent tool is already available, perform a lightweight performance and accessibility audit.
+
+Report actual scores only. Never invent performance metrics.
+
+## 9. Security and public repository audit
+
+Inspect all tracked project files.
+
+Check for:
+
+- API keys.
+- Access tokens.
+- Passwords.
+- Credentials.
+- Private configuration.
+- Environment secrets.
+- Sensitive personal information.
+- Unnecessary machine-specific paths.
+- Unsafe HTML injection.
+- Unsafe rendering of dataset content.
+- Unnecessary dependencies.
+
+Verify that .gitignore correctly excludes:
+
+- .venv
+- node_modules
+- dist
+- .vercel
+- __pycache__
+- pytest caches
+- environment secrets
+- temporary files
+
+Confirm that the required generated frontend/public/jobs.json and package-lock.json remain tracked.
+
+Inspect:
+
+git status -sb
+
+git remote -v
+
+git log --oneline
+
+git ls-files
+
+Verify:
+
+- Correct Git repository root.
+- Correct origin remote.
+- main branch.
+- Public GitHub visibility.
+- Local and remote branch synchronization.
+- All required source files are published.
+- No unwanted local artifacts are published.
+- Existing commit history remains intact.
+
+Do not delete or rewrite the 12 previously published commits.
+
+## 10. Documentation and submission audit
+
+Review:
+
+- README.md
+- ISSUE.md
+- NOTES.md
+- AI_PROMPTS.md
+
+README.md must contain accurate and reproducible instructions for:
+
+- Project overview.
+- Selected Frontend Track.
+- Python environment setup.
+- Python tests.
+- Data generation.
+- Frontend installation.
+- Frontend development server.
+- Frontend tests.
+- Production build.
+- Known limitations.
+
+Add or verify the actual GitHub and live deployment links in the README where useful.
+
+NOTES.md must remain within the official maximum of 10 lines.
+
+Ensure NOTES.md clearly states:
+
+- What originally broke.
+- What was changed.
+- What was discarded or excluded.
+- Relevant limitations, where space permits.
+
+Do not modify ISSUE.md or original protected files unnecessarily.
+
+Verify that AI_PROMPTS.md accurately records the AI prompts actually used.
+
+Append this exact final audit prompt to AI_PROMPTS.md.
+
+Do not fabricate prompt history, test history, authorship, or elapsed development time.
+
+If any previously used AI prompts are unavailable, disclose that rather than inventing them.
+
+## 11. Live production Vercel audit
+
+Open the actual deployed URL:
+
+https://jobfolio-one.vercel.app/
+
+Verify that the website is publicly accessible without authentication.
+
+Check:
+
+- HTTP status.
+- HTTPS availability.
+- Production page rendering.
+- JavaScript and CSS asset loading.
+- Public jobs.json availability.
+- Exported JSON matching the verified local feed.
+- Initial listing count.
+- Every city filter.
+- Search functionality.
+- Combined filtering.
+- Clear filters.
+- Empty state.
+- Mobile responsiveness.
+- Browser console errors.
+- Network failures.
+- Broken links.
+- Public access in a clean browser session.
+
+Verify that the live website corresponds to the current GitHub source.
+
+If Vercel deployment metadata is accessible, compare its commit with GitHub main.
+
+If deployment metadata is unavailable, verify the hosted content and disclose that the exact deployed commit could not be independently confirmed.
+
+Do not treat HTTP 200 alone as proof that the application works.
+
+If network restrictions prevent live testing, clearly report NOT VERIFIED and provide the manual checks required.
+
+## 12. Safe fixes policy
+
+If any genuine issue is discovered:
+
+1. Reproduce the issue.
+2. Identify its root cause.
+3. Explain why it matters.
+4. Apply the smallest appropriate fix.
+5. Add or update relevant regression tests if needed.
+6. Re-run all Python tests.
+7. Re-run all frontend tests.
+8. Re-run the production build.
+9. Recheck the affected browser functionality.
+10. Verify that no existing functionality has regressed.
+
+Only fix real bugs, official requirement gaps, security problems, reproducibility issues, and meaningful usability defects.
+
+Do not perform speculative refactoring or redesign the website.
+
+Do not add:
+
+- Backend API.
+- Database.
+- Authentication.
+- Login or signup.
+- New pages.
+- AI features.
+- Unnecessary packages.
+- Unrequested product functionality.
+
+Preserve the existing working project.
+
+Do not chase cosmetic perfection or spend excessive time. The original hiring assignment is time-boxed to 60–90 minutes.
+
+## 13. Git commits and GitHub push
+
+You are authorized to commit and push verified audit-related changes to the existing public GitHub repository.
+
+Before committing:
+
+- Review git diff.
+- Verify protected file integrity.
+- Verify all tests and production build pass.
+- Review the exact files to be staged.
+- Check for credentials and private information.
+
+Create meaningful conventional commits based on the actual changes.
+
+Examples, only when applicable:
+
+- fix: resolve final feed validation issue
+- fix: improve frontend filter accessibility
+- test: cover verified feed edge cases
+- docs: add production deployment and verification details
+- docs: record final pre-submission audit prompt
+
+Do not create commits for changes that were not made.
+
+If no code fixes are required, do not modify working application code. Commit only legitimate documentation updates and the actual audit prompt.
+
+Push the verified commits to:
+
+origin main
+
+Never force-push, rewrite Git history, change the remote repository, or create another repository.
+
+Verify that local main and remote main match after pushing.
+
+If authentication fails or the remote has unexpected conflicting changes, stop and report the blocker. Do not request credentials in chat.
+
+## 14. Post-push Vercel verification
+
+If changes were pushed, check whether Vercel automatically deployed the new main commit.
+
+Verify the latest public production deployment.
+
+Recheck the affected functionality and the complete basic smoke-test flow.
+
+If automatic deployment did not occur or the latest deployment failed, report the actual status and provide exact recovery instructions.
+
+Do not claim the deployment succeeded without evidence.
+
+Do not use paid services.
+
+## 15. Final release acceptance criteria
+
+The project is READY FOR SUBMISSION only when:
+
+- All mandatory official requirements are satisfied.
+- All three original tests pass.
+- All current Python tests pass.
+- All current frontend tests pass.
+- Original protected files remain unchanged.
+- Production build succeeds.
+- Data pipeline is reproducible.
+- Frontend functionality works.
+- Public GitHub repository is accessible.
+- Latest verified changes are published.
+- Live production website is accessible and functional.
+- NOTES.md is within 10 lines.
+- AI prompts are honestly documented.
+- No known submission-blocking bugs remain.
+
+If any mandatory requirement cannot be verified, report CONDITIONAL READINESS or NOT READY as appropriate.
+
+Do not claim 100% correctness or guarantee hiring selection.
+
+## 16. Final report
+
+Provide a concise but complete evidence-based report containing:
+
+A. OVERALL VERDICT
+- PASS, PARTIAL PASS, or FAIL.
+- READY FOR SUBMISSION, CONDITIONAL READINESS, or NOT READY.
+
+B. OFFICIAL REQUIREMENT MATRIX
+- Every requirement.
+- Implementation evidence.
+- Actual test result.
+- Status.
+
+C. PHASE-WISE VERIFICATION
+- Phase 0: Setup and environment.
+- Phase 1: Python bug fixes.
+- Phase 2: Dataset and export pipeline.
+- Phase 3: Frontend functionality.
+- Phase 4: Testing, responsiveness, accessibility and security.
+- Phase 5: GitHub publishing.
+- Production deployment.
+
+D. ACTUAL TEST RESULTS
+- Original Python tests.
+- Additional Python tests.
+- Frontend tests.
+- Production build.
+- Browser checks.
+- Responsive checks.
+- Dependency audit.
+- Dataset integrity.
+
+E. DISCOVERED ISSUES
+For each issue:
+- Severity.
+- Root cause.
+- Fix.
+- Verification evidence.
+
+F. FILE CHANGES
+- Files inspected.
+- Files changed.
+- Reason for each change.
+
+G. GIT AND RELEASE STATUS
+- New commits, if any.
+- Actual commit hashes.
+- Commit messages.
+- Latest remote commit.
+- Clean working-tree status.
+- Push result.
+- Vercel deployment result.
+
+H. FINAL SUBMISSION LINKS
+- Public GitHub repository.
+- Public live website.
+- AI_PROMPTS.md location.
+- NOTES.md location.
+
+I. HONEST LIMITATIONS
+- Unavailable hidden tests.
+- Unverified testing areas.
+- Known dataset limitations.
+- Any network or deployment verification blockers.
+
+J. FINAL SUBMISSION SUMMARY
+Prepare a short factual explanation of:
+- What broke.
+- How it was fixed.
+- What frontend was built.
+- How it was tested.
+- How AI was used.
+- What remains limited or unverified.
+
+Never fabricate evidence, test results, screenshots, commits, deployment results, or completion claims.
+
+Do not submit the hiring form.
+
+STOP AFTER THE COMPLETE FINAL AUDIT, VERIFIED FIXES, GITHUB PUSH, AND PRODUCTION RECHECK.
+
+Wait for my explicit approval before final submission.
