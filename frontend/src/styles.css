@@ -1,0 +1,82 @@
+:root {
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  color: #171725;
+  background: #f7f8fc;
+  --purple: #6040ce;
+  --line: #dfdfe9;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.wrap { width: min(1160px, calc(100% - 32px)); margin-inline: auto; }
+header, footer { background: white; }
+header { border-bottom: 1px solid var(--line); }
+.mast, footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.mast { min-height: 66px; }
+.brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 750; font-size: 22px; letter-spacing: -1.1px; }
+.brand-mark { width: 29px; height: 29px; border-radius: 8px; background: #6945e8; display: grid; place-items: center; }
+.brand-mark i { width: 14px; height: 11px; border: 1.6px solid white; border-radius: 2px; position: relative; transform: rotate(-8deg); }
+.brand-mark i::before { content: ""; position: absolute; width: 6px; height: 3px; border: 1.5px solid white; border-bottom: 0; border-radius: 2px 2px 0 0; left: 2px; top: -5px; }
+.edition, .posted, footer { color: #595969; font-size: 13px; }
+.intro { position: relative; isolation: isolate; overflow: hidden; margin-top: 22px; padding: 28px 22px; border-radius: 20px; background: #ede8fc; border: 1px solid #e1daf4; }
+h1,h2,h3,p { margin: 0; }
+h1 { font-size: clamp(36px, 5vw, 66px); line-height: 1.02; letter-spacing: -.054em; font-weight: 680; }
+h1 em { font-family: Georgia, serif; font-weight: 500; color: #5939b9; letter-spacing: -.055em; }
+.intro p { margin-top: 17px; line-height: 1.55; color: #504b62; }
+.art { display: none; }
+.filters { display: grid; gap: 14px; padding: 20px; margin-top: 16px; background: white; border: 1px solid var(--line); border-radius: 16px; align-items: end; }
+label { display: grid; gap: 7px; font-size: 13px; font-weight: 650; min-width: 0; }
+input, select, button { font: inherit; }
+input, select { width: 100%; min-width: 0; background: white; color: inherit; border: 1px solid #898596; border-radius: 8px; padding: 10px 12px; height: 44px; font-size: 15px; font-weight: 400; }
+.search { display: block; position: relative; }
+.search input { padding-left: 40px; }
+.magnifier { position: absolute; top: 14px; left: 15px; width: 13px; height: 13px; border: 1.7px solid #666478; border-radius: 50%; pointer-events: none; }
+.magnifier::after { content: ""; position: absolute; width: 6px; height: 2px; background: #666478; transform: rotate(45deg); right: -5px; bottom: -2px; }
+button { cursor: pointer; border: 0; background: #eee9fc; color: #5033b1; border-radius: 8px; padding: 10px 16px; min-height: 44px; font-size: 14px; font-weight: 650; }
+button:hover:enabled { background: #e1d7ff; }
+button:disabled { background: #f5f4f8; color: #696575; cursor: default; }
+:focus-visible { outline: 3px solid #6945e8; outline-offset: 2px; }
+h2 { font-size: 25px; letter-spacing: -.035em; display: flex; align-items: center; gap: 10px; margin: 28px 0 16px; }
+.count { font-size: 13px; letter-spacing: 0; color: #5635b3; background: #ebe5fa; padding: 3px 9px; border-radius: 20px; }
+.grid { display: grid; gap: 14px; }
+.card, .state { min-width: 0; border: 1px solid var(--line); border-radius: 15px; padding: 21px; background: white; box-shadow: 0 2px 5px #22223a06; }
+.card { display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.company { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: #4b495b; }
+.initials { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 10px; font-size: 13px; font-weight: 750; }
+.tone-0 { background: #e1edf8; color: #375673; }
+.tone-1 { background: #eae2fc; color: #59389c; }
+.tone-2 { background: #e2efe7; color: #305d4a; }
+.tone-3 { background: #f7e8dc; color: #7c4b2f; }
+h3 { font-size: 21px; line-height: 1.27; letter-spacing: -.035em; }
+.card h3 { margin: 14px 0 12px; }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 20px; }
+.tags span { display: inline-flex; align-items: center; gap: 7px; background: #f2f2f6; border-radius: 6px; font-size: 12px; color: #4f4e61; padding: 4px 8px; }
+.tags .city { background: #f1edfb; color: #553997; }
+.pin { display: inline-block; width: 9px; height: 9px; border: 1.5px solid currentColor; border-radius: 50% 50% 50% 0; transform: translateY(-1px) rotate(-45deg); }
+.posted { margin-top: auto; padding-top: 12px; border-top: 1px solid #eeedf3; }
+.state { text-align: center; padding-block: 35px; }
+.state p, .state button { margin-top: 12px; }
+footer { margin-top: 44px; border-top: 1px solid var(--line); }
+footer .wrap { padding-block: 22px; flex-wrap: wrap; }
+footer .brand { color: #171725; font-size: 17px; }
+@media (min-width: 600px) {
+  .wrap { width: min(1160px, calc(100% - 64px)); }
+  .intro { padding: 36px 40px; }
+  .intro > div:first-child { position: relative; z-index: 1; max-width: 62%; }
+  .filters { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; gap: 18px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .art { position: absolute; display: block; inset: 0 0 0 65%; background-image: radial-gradient(#bcb0df 1px, transparent 1px); background-size: 14px 14px; mask-image: linear-gradient(to right, transparent, black 18%); }
+  .sheet { position: absolute; width: 116px; height: 144px; border-radius: 14px; left: 45%; top: 45%; transform: translate(-50%, -50%) rotate(14deg) skewY(-5deg); border: 1px solid #6945b8; }
+  .back { margin: 25px 0 0 32px; background: #aa91ef; }
+  .middle { margin: 13px 0 0 16px; background: #d8c9fb; }
+  .front { background: #7752da; padding: 12px 16px; box-shadow: inset 0 0 0 5px #ffffff12; }
+  .front b { display: block; font: 70px/1 system-ui; color: white; }
+  .front i { display: block; margin-top: 9px; width: 75%; height: 4px; border-radius: 5px; background: #e6dafa; }
+  .front i:last-child { width: 47%; }
+}
+@media (min-width: 980px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .intro { padding: 40px 44px; }
+  .art { inset-inline-start: 60%; }
+  .sheet { width: 143px; height: 170px; }
+  .front b { font-size: 88px; }
+}
