@@ -1,6 +1,11 @@
-# job-feed-starter (practice repo for a hiring task)
+# Jobfolio
 
-A small Python job feed. `jobfeed/feed.py` cleans `data/jobs.json` (325 fictional posts) into a fresher-only feed.
+Jobfolio is the Frontend Track submission for the EventBeep engineering assignment.
+The React page lets readers search fictional fresher roles by title or company and filter by city.
+`jobfeed/feed.py` cleans `data/jobs.json` (325 fictional posts) into the feed used by the page.
+
+[Live website](https://jobfolio-one.vercel.app/) · [GitHub repository](https://github.com/altafshaikh7/jobfolio)
+
 See `ISSUE.md` for the original assignment. To set up Python and run the tests from the project root on Windows:
 
 ```powershell
