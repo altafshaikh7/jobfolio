@@ -1,4 +1,4 @@
-# Jobfoli0
+# Jobfolio
 
 Jobfolio is the Frontend Track submission for the EventBeep engineering assignment.
 The React page lets readers search fictional fresher roles by title or company and filter by city.
